@@ -22,7 +22,7 @@
   --accent-foreground: oklch(0.1638 0 0);
   --destructive: oklch(0.6368 0.2078 25.3313);
   --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.4091 0 0);
+    --border: oklch(90.00% 0.0015 253.83);
   --input: oklch(1.0000 0 0);
   --ring: oklch(0.1448 0 0);
   --chart-1: oklch(0.8268 0.1082 306.3827);
@@ -38,7 +38,7 @@
   --sidebar-accent-foreground: oklch(0.1448 0 0);
   --sidebar-border: oklch(0.1448 0 0);
   --sidebar-ring: oklch(0.9162 0.1424 100.9406);
-  --font-sans: "DM Sans", system-ui, sans-serif;
+ --font-sans: "DM Sans", system-ui, sans-serif;
   --font-serif: Source Serif 4, ui-serif, serif;
   --font-mono: Roboto Mono, ui-monospace, monospace;
   --radius: 1.25rem;
