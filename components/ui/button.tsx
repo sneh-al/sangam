@@ -10,24 +10,25 @@ import {
 } from "react-aria-components"
 
 import { cn } from "@/lib/utils"
+import Link from "next/link"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button neo-brutal-btn inline-flex shrink-0 items-center justify-center rounded border border-transparent bg-clip-padding font-mono whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
         outline:
-          "border-border bg-background hover:bg-border hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-border/50",
+          "border-foreground/30 bg-card hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-border/50",
         secondary:
-          "bg-foreground/5 text-primary hover:bg-[color-mix(in_oklch,var(--default),var(--foreground)_5%)] aria-expanded:text-primary",
+          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:text-primary dark:bg-secondary/80",
         accent:
           "bg-accent text-accent-foreground hover:bg-[color-mix(in_oklch,var(--accent),var(--foreground)_5%)] aria-expanded:bg-accent aria-expanded:text-accent-foreground",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
-          "bg-destructive text-background text-destructive-foreground hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-destructive text-background text-destructive-foreground hover:bg-[color-mix(in_oklch,var(--destructive),var(--foreground)_5%)] focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:text-foreground",
+        link: "text-primary underline-offset-4 shadow-none! hover:underline",
         "destructive-soft":
           "bg-destructive/10 text-destructive/80 hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20",
       },
@@ -47,7 +48,7 @@ const buttonVariants = cva(
     },
     defaultVariants: {
       variant: "default",
-      size: "lg",
+      size: "default",
     },
   }
 )
@@ -75,17 +76,19 @@ function Button({
 
 function LinkButton({
   className,
-  variant = "default",
+  variant = "link",
   size = "default",
+  href,
   ...props
-}: Omit<LinkPrimitiveProps, "className"> &
-  VariantProps<typeof buttonVariants> & {
-    className?: string
-  }) {
+}: React.ComponentProps<typeof Link> & {
+  className?: string
+
+  size?: "default"
+} & VariantProps<typeof buttonVariants>) {
   return (
-    <LinkPrimitive
-      data-slot="button"
+    <Link
       data-variant={variant}
+      href={href}
       data-size={size}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
